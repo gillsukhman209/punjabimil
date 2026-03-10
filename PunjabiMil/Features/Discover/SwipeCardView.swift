@@ -48,18 +48,9 @@ struct SwipeCardView: View {
     private var photoSection: some View {
         GeometryReader { geo in
             ZStack {
-                // Gradient avatar placeholder
-                LinearGradient(
-                    colors: profile.gradientColors,
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-
-                // Large initial
-                Text(String(profile.name.prefix(1)))
-                    .font(.system(size: 120, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.3))
-                    .offset(y: -40)
+                ProfilePhotoView(profile: profile, size: .card)
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
 
                 // Bottom gradient for text readability
                 VStack {

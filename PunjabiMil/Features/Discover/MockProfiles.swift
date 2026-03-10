@@ -7,7 +7,7 @@ import SwiftUI
 
 enum MockProfiles {
 
-    // MARK: - Gradient Palettes (for avatar placeholders)
+    // MARK: - Gradient Palettes (fallback for profiles without photos)
 
     private static let gradients: [[Color]] = [
         [Color(hex: "FF6B6B"), Color(hex: "EE5A24")],
@@ -50,13 +50,14 @@ enum MockProfiles {
             isVerified: true,
             isOnline: true,
             distance: 3,
+            photoName: "model_1",
             gradientColors: gradients[0]
         ),
         UserProfile(
             id: "d2",
-            name: "Arjun",
+            name: "Harleen",
             age: 27,
-            gender: "Man",
+            gender: "Woman",
             religion: "Sikh",
             region: "Indian Punjab",
             city: "Vancouver, BC",
@@ -69,6 +70,7 @@ enum MockProfiles {
             isVerified: true,
             isOnline: false,
             distance: 8,
+            photoName: "model_3",
             gradientColors: gradients[1]
         ),
         UserProfile(
@@ -88,13 +90,14 @@ enum MockProfiles {
             isVerified: true,
             isOnline: true,
             distance: 5,
+            photoName: "model_2",
             gradientColors: gradients[2]
         ),
         UserProfile(
             id: "d4",
-            name: "Navdeep",
+            name: "Navneet",
             age: 26,
-            gender: "Man",
+            gender: "Woman",
             religion: "Sikh",
             region: "Diaspora Born",
             city: "London, UK",
@@ -107,6 +110,7 @@ enum MockProfiles {
             isVerified: false,
             isOnline: true,
             distance: 12,
+            photoName: "model_5",
             gradientColors: gradients[3]
         ),
         UserProfile(
@@ -126,6 +130,7 @@ enum MockProfiles {
             isVerified: true,
             isOnline: false,
             distance: 15,
+            photoName: "model_3",
             gradientColors: gradients[4]
         ),
         UserProfile(
@@ -145,17 +150,18 @@ enum MockProfiles {
             isVerified: true,
             isOnline: true,
             distance: 7,
+            photoName: "model_4",
             gradientColors: gradients[5]
         ),
         UserProfile(
             id: "d7",
-            name: "Harman",
+            name: "Manpreet",
             age: 28,
-            gender: "Man",
+            gender: "Woman",
             religion: "Sikh",
             region: "Indian Punjab",
             city: "Calgary, AB",
-            bio: "Finance bro who actually knows how to cook",
+            bio: "Finance girlie who actually knows how to cook",
             prompts: [
                 (question: "My most controversial opinion is...", answer: "Tandoori pizza is actually elite and I'll die on this hill"),
                 (question: "A perfect Sunday looks like...", answer: "Farmers market → cooking together → movie marathon")
@@ -164,6 +170,7 @@ enum MockProfiles {
             isVerified: true,
             isOnline: false,
             distance: 20,
+            photoName: "model_6",
             gradientColors: gradients[6]
         ),
         UserProfile(
@@ -183,25 +190,27 @@ enum MockProfiles {
             isVerified: true,
             isOnline: true,
             distance: 2,
+            photoName: "model_5",
             gradientColors: gradients[7]
         ),
         UserProfile(
             id: "d9",
-            name: "Jaskaran",
+            name: "Japneet",
             age: 26,
-            gender: "Man",
+            gender: "Woman",
             religion: "Sikh",
             region: "Diaspora Born",
             city: "Birmingham, UK",
-            bio: "Dentist | Gym rat | Will cook you daal",
+            bio: "Dentist | Pilates girlie | Will cook you daal",
             prompts: [
                 (question: "A perfect date looks like...", answer: "Trying that new restaurant neither of us can pronounce"),
-                (question: "My love language is...", answer: "Acts of service — I'll fix your shelf AND make you chai")
+                (question: "My love language is...", answer: "Acts of service — I'll rearrange your apartment AND make you chai")
             ],
             intent: .dating,
             isVerified: true,
             isOnline: false,
             distance: 10,
+            photoName: "model_1",
             gradientColors: gradients[8]
         ),
         UserProfile(
@@ -221,17 +230,18 @@ enum MockProfiles {
             isVerified: true,
             isOnline: true,
             distance: 6,
+            photoName: "model_6",
             gradientColors: gradients[9]
         ),
         UserProfile(
             id: "d11",
-            name: "Manpreet",
+            name: "Prabhjot",
             age: 27,
-            gender: "Man",
+            gender: "Woman",
             religion: "Hindu",
             region: "Diaspora Born",
             city: "Houston, TX",
-            bio: "Engineer | Weekend cricketer | Biryani defender",
+            bio: "Engineer | Weekend painter | Biryani defender",
             prompts: [
                 (question: "My most controversial opinion is...", answer: "Biryani is a Punjabi dish and I have the receipts"),
                 (question: "The way to my heart is...", answer: "Being genuinely kind — to waiters, to strangers, to everyone")
@@ -240,6 +250,7 @@ enum MockProfiles {
             isVerified: false,
             isOnline: false,
             distance: 18,
+            photoName: "model_2",
             gradientColors: gradients[10]
         ),
         UserProfile(
@@ -259,13 +270,14 @@ enum MockProfiles {
             isVerified: true,
             isOnline: true,
             distance: 4,
+            photoName: "model_4",
             gradientColors: gradients[11]
         ),
         UserProfile(
             id: "d13",
             name: "Dilpreet",
             age: 29,
-            gender: "Man",
+            gender: "Woman",
             religion: "Sikh",
             region: "Indian Punjab",
             city: "Toronto, ON",
@@ -278,11 +290,12 @@ enum MockProfiles {
             isVerified: true,
             isOnline: false,
             distance: 9,
+            photoName: "model_3",
             gradientColors: gradients[12]
         ),
         UserProfile(
             id: "d14",
-            name: "Harleen",
+            name: "Komalpreet",
             age: 26,
             gender: "Woman",
             religion: "Sikh",
@@ -297,17 +310,18 @@ enum MockProfiles {
             isVerified: true,
             isOnline: true,
             distance: 11,
+            photoName: "model_5",
             gradientColors: gradients[13]
         ),
         UserProfile(
             id: "d15",
-            name: "Sukhman",
+            name: "Sukhleen",
             age: 25,
-            gender: "Man",
+            gender: "Woman",
             religion: "Sikh",
             region: "Diaspora Born",
             city: "Toronto, ON",
-            bio: "Building things that matter | Basketball | Late night drives",
+            bio: "Building things that matter | Yoga | Late night drives",
             prompts: [
                 (question: "The way to my heart is...", answer: "Deep conversations at 2am over masala chai"),
                 (question: "I'm looking for someone who...", answer: "Has dreams bigger than their comfort zone")
@@ -316,6 +330,7 @@ enum MockProfiles {
             isVerified: true,
             isOnline: true,
             distance: 1,
+            photoName: "model_6",
             gradientColors: gradients[14]
         ),
     ]
@@ -325,21 +340,22 @@ enum MockProfiles {
     static let friendsProfiles: [UserProfile] = [
         UserProfile(
             id: "f1",
-            name: "Tejpal",
+            name: "Rupinder",
             age: 25,
-            gender: "Man",
+            gender: "Woman",
             religion: "Sikh",
             region: "Indian Punjab",
             city: "Toronto, ON",
-            bio: "New to Toronto | Looking for my cricket squad",
+            bio: "New to Toronto | Looking for my girl squad",
             prompts: [
                 (question: "I'm looking for friends who...", answer: "Want to explore the city and try every dosa spot"),
-                (question: "On weekends you'll find me...", answer: "At the cricket grounds or hunting for street food")
+                (question: "On weekends you'll find me...", answer: "At a cute cafe or hunting for street food")
             ],
             intent: .friends,
             isVerified: true,
             isOnline: true,
             distance: 5,
+            photoName: "model_1",
             gradientColors: gradients[15]
         ),
         UserProfile(
@@ -359,25 +375,27 @@ enum MockProfiles {
             isVerified: true,
             isOnline: true,
             distance: 8,
+            photoName: "model_2",
             gradientColors: gradients[16]
         ),
         UserProfile(
             id: "f3",
-            name: "Rohan",
+            name: "Mehak",
             age: 27,
-            gender: "Man",
+            gender: "Woman",
             religion: "Hindu",
             region: "Diaspora Born",
             city: "Mississauga, ON",
             bio: "Moved back from the US | Rebuilding my friend circle",
             prompts: [
-                (question: "On weekends you'll find me...", answer: "At a board game cafe or trying to organize a basketball run"),
+                (question: "On weekends you'll find me...", answer: "At a board game cafe or trying to organize a girls' night"),
                 (question: "I'm looking for friends who...", answer: "Are down for spontaneous plans and deep conversations")
             ],
             intent: .friends,
             isVerified: false,
             isOnline: false,
             distance: 12,
+            photoName: "model_4",
             gradientColors: gradients[0]
         ),
         UserProfile(
@@ -397,13 +415,14 @@ enum MockProfiles {
             isVerified: true,
             isOnline: true,
             distance: 3,
+            photoName: "model_5",
             gradientColors: gradients[2]
         ),
         UserProfile(
             id: "f5",
-            name: "Aman",
+            name: "Amandeep",
             age: 26,
-            gender: "Man",
+            gender: "Woman",
             religion: "Sikh",
             region: "Indian Punjab",
             city: "Vancouver, BC",
@@ -416,6 +435,7 @@ enum MockProfiles {
             isVerified: true,
             isOnline: false,
             distance: 15,
+            photoName: "model_6",
             gradientColors: gradients[4]
         ),
     ]

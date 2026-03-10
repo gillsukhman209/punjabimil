@@ -15,24 +15,16 @@ struct FullProfileView: View {
                 VStack(spacing: PMLayout.spacingLG) {
                     // Hero photo
                     ZStack(alignment: .bottomLeading) {
-                        LinearGradient(
-                            colors: profile.gradientColors,
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                        .frame(height: 420)
-                        .overlay(
-                            Text(String(profile.name.prefix(1)))
-                                .font(.system(size: 160, weight: .bold, design: .rounded))
-                                .foregroundStyle(.white.opacity(0.2))
-                        )
-                        .overlay(alignment: .bottom) {
-                            LinearGradient(
-                                colors: [.clear, .black.opacity(0.6)],
-                                startPoint: .center,
-                                endPoint: .bottom
-                            )
-                        }
+                        ProfilePhotoView(profile: profile, size: .card)
+                            .frame(height: 420)
+                            .clipped()
+                            .overlay(alignment: .bottom) {
+                                LinearGradient(
+                                    colors: [.clear, .black.opacity(0.6)],
+                                    startPoint: .center,
+                                    endPoint: .bottom
+                                )
+                            }
 
                         VStack(alignment: .leading, spacing: PMLayout.spacingSM) {
                             HStack(alignment: .firstTextBaseline, spacing: PMLayout.spacingSM) {

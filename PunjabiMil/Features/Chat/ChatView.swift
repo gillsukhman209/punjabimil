@@ -68,16 +68,9 @@ struct ChatView: View {
         .toolbar {
             ToolbarItem(placement: .principal) {
                 HStack(spacing: PMLayout.spacingSM) {
-                    Circle()
-                        .fill(
-                            LinearGradient(colors: profile.gradientColors, startPoint: .topLeading, endPoint: .bottomTrailing)
-                        )
+                    ProfilePhotoView(profile: profile, size: .small)
                         .frame(width: 32, height: 32)
-                        .overlay(
-                            Text(String(profile.name.prefix(1)))
-                                .font(.system(size: 14, weight: .bold, design: .rounded))
-                                .foregroundStyle(.white.opacity(0.7))
-                        )
+                        .clipShape(Circle())
 
                     VStack(alignment: .leading, spacing: 1) {
                         Text(profile.name)

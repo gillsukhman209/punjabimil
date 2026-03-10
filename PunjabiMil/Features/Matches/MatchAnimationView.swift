@@ -67,17 +67,26 @@ struct MatchAnimationView: View {
                 if showPhotos {
                     HStack(spacing: -20) {
                         // Your photo
-                        profileCircle(
-                            colors: [PMColors.primary, Color(hex: "F2870E")],
-                            initial: "Y",
-                            offset: -30
+                        matchCircle(
+                            content: AnyView(
+                                Circle()
+                                    .fill(LinearGradient(colors: [PMColors.primary, Color(hex: "F2870E")], startPoint: .topLeading, endPoint: .bottomTrailing))
+                                    .overlay(
+                                        Text("Y")
+                                            .font(.system(size: 48, weight: .bold, design: .rounded))
+                                            .foregroundStyle(.white.opacity(0.5))
+                                    )
+                            ),
+                            shadowColor: PMColors.primary
                         )
 
                         // Their photo
-                        profileCircle(
-                            colors: matchedProfile.gradientColors,
-                            initial: String(matchedProfile.name.prefix(1)),
-                            offset: 30
+                        matchCircle(
+                            content: AnyView(
+                                ProfilePhotoView(profile: matchedProfile, size: .match)
+                                    .clipShape(Circle())
+                            ),
+                            shadowColor: matchedProfile.gradientColors[0]
                         )
                     }
                     .transition(.scale(scale: 0.3).combined(with: .opacity))
@@ -111,7 +120,7 @@ struct MatchAnimationView: View {
         }
     }
 
-    private func profileCircle(colors: [Color], initial: String, offset: CGFloat) -> some View {
+    private func matchCircle(content: AnyView, shadowColor: Color) -> some View {
         ZStack {
             Circle()
                 .stroke(
@@ -120,15 +129,10 @@ struct MatchAnimationView: View {
                 )
                 .frame(width: 130, height: 130)
 
-            Circle()
-                .fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
+            content
                 .frame(width: 120, height: 120)
-                .overlay(
-                    Text(initial)
-                        .font(.system(size: 48, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.5))
-                )
-                .shadow(color: colors[0].opacity(0.5), radius: 20, y: 8)
+                .clipShape(Circle())
+                .shadow(color: shadowColor.opacity(0.5), radius: 20, y: 8)
         }
     }
 

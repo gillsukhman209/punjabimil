@@ -180,26 +180,18 @@ struct MatchesView: View {
     private func matchCard(_ profile: UserProfile, index: Int) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: .topTrailing) {
-                // Photo placeholder
-                LinearGradient(
-                    colors: profile.gradientColors,
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-                .frame(height: 200)
-                .overlay(
-                    Text(String(profile.name.prefix(1)))
-                        .font(.system(size: 56, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.3))
-                )
-                .clipShape(
-                    UnevenRoundedRectangle(
-                        topLeadingRadius: PMLayout.cornerRadius,
-                        bottomLeadingRadius: 0,
-                        bottomTrailingRadius: 0,
-                        topTrailingRadius: PMLayout.cornerRadius
+                // Profile photo
+                ProfilePhotoView(profile: profile, size: .card)
+                    .frame(height: 200)
+                    .clipped()
+                    .clipShape(
+                        UnevenRoundedRectangle(
+                            topLeadingRadius: PMLayout.cornerRadius,
+                            bottomLeadingRadius: 0,
+                            bottomTrailingRadius: 0,
+                            topTrailingRadius: PMLayout.cornerRadius
+                        )
                     )
-                )
 
                 // Online indicator
                 if profile.isOnline {

@@ -64,20 +64,9 @@ struct ProfileView: View {
                     .stroke(PMColors.primaryGradient, lineWidth: 3)
                     .frame(width: 114, height: 114)
 
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: myProfile.gradientColors,
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                ProfilePhotoView(profile: myProfile, size: .large)
                     .frame(width: 104, height: 104)
-                    .overlay(
-                        Text(String(myProfile.name.prefix(1)))
-                            .font(.system(size: 42, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.6))
-                    )
+                    .clipShape(Circle())
 
                 // Camera button
                 Circle()

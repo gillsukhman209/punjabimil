@@ -111,20 +111,9 @@ struct MessagesView: View {
                     .stroke(PMColors.primaryGradient, lineWidth: 2.5)
                     .frame(width: 68, height: 68)
 
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: profile.gradientColors,
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                ProfilePhotoView(profile: profile, size: .medium)
                     .frame(width: 60, height: 60)
-                    .overlay(
-                        Text(String(profile.name.prefix(1)))
-                            .font(.system(size: 24, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.6))
-                    )
+                    .clipShape(Circle())
 
                 if profile.isOnline {
                     Circle()
@@ -148,20 +137,7 @@ struct MessagesView: View {
         HStack(spacing: PMLayout.spacingSM) {
             // Avatar
             ZStack(alignment: .bottomTrailing) {
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: convo.profile.gradientColors,
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                    .frame(width: PMLayout.avatarMedium, height: PMLayout.avatarMedium)
-                    .overlay(
-                        Text(String(convo.profile.name.prefix(1)))
-                            .font(.system(size: 22, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.6))
-                    )
+                ProfilePhotoView(profile: convo.profile, size: .medium)
 
                 if convo.profile.isOnline {
                     Circle()

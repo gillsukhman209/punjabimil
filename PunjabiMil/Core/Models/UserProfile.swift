@@ -19,7 +19,8 @@ struct UserProfile: Identifiable, Equatable {
     var isVerified: Bool
     var isOnline: Bool
     var distance: Int // in km
-    var gradientColors: [Color] // for avatar placeholder
+    var photoName: String // asset catalog image name
+    var gradientColors: [Color] // fallback gradient
 
     static func == (lhs: UserProfile, rhs: UserProfile) -> Bool {
         lhs.id == rhs.id
