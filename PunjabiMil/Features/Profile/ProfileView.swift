@@ -1,12 +1,15 @@
 //
-//  ProfilePlaceholderView.swift
+//  ProfileView.swift
 //  PunjabiMil
 //
 
 import SwiftUI
 
-struct ProfilePlaceholderView: View {
-    @Environment(AppState.self) private var appState
+struct ProfileView: View {
+    @State private var showSettings = false
+
+    // Mock "my" profile
+    private let myProfile = MockProfiles.datingProfiles[14] // Sukhman
 
     var body: some View {
         NavigationStack {
@@ -16,28 +19,13 @@ struct ProfilePlaceholderView: View {
 
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: PMLayout.spacingLG) {
-                        // Profile Header
                         profileHeader
-
-                        // Completion Card
                         completionCard
-
-                        // Photo Grid
                         photoGrid
-
-                        // Prompts
                         promptsSection
-
-                        // Settings
                         settingsSection
 
-                        // Dev Sign Out
-                        Button("Sign Out (Dev)") {
-                            appState.signOut()
-                        }
-                        .buttonStyle(PMSecondaryButtonStyle())
-                        .padding(.horizontal, PMLayout.screenPadding)
-                        .padding(.bottom, PMLayout.spacingXXL)
+                        Spacer(minLength: PMLayout.spacingXXL)
                     }
                 }
             }
@@ -46,10 +34,20 @@ struct ProfilePlaceholderView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        // Settings
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    } label: {
+                        Image(systemName: "pencil")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(PMColors.primary)
+                    }
+                }
+
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     } label: {
                         Image(systemName: "gearshape.fill")
-                            .font(.system(size: 18))
+                            .font(.system(size: 16))
                             .foregroundStyle(PMColors.textSecondary)
                     }
                 }
@@ -61,42 +59,42 @@ struct ProfilePlaceholderView: View {
 
     private var profileHeader: some View {
         VStack(spacing: PMLayout.spacingMD) {
-            // Avatar
             ZStack {
                 Circle()
                     .stroke(PMColors.primaryGradient, lineWidth: 3)
-                    .frame(width: 110, height: 110)
+                    .frame(width: 114, height: 114)
 
                 Circle()
                     .fill(
                         LinearGradient(
-                            colors: [PMColors.surface, PMColors.surface.opacity(0.6)],
-                            startPoint: .top,
-                            endPoint: .bottom
+                            colors: myProfile.gradientColors,
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
                         )
                     )
-                    .frame(width: 100, height: 100)
+                    .frame(width: 104, height: 104)
                     .overlay(
-                        Image(systemName: "person.fill")
-                            .font(.system(size: 40))
-                            .foregroundStyle(PMColors.textTertiary.opacity(0.5))
+                        Text(String(myProfile.name.prefix(1)))
+                            .font(.system(size: 42, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white.opacity(0.6))
                     )
 
-                // Edit button
+                // Camera button
                 Circle()
                     .fill(PMColors.primary)
-                    .frame(width: 32, height: 32)
+                    .frame(width: 34, height: 34)
                     .overlay(
-                        Image(systemName: "pencil")
+                        Image(systemName: "camera.fill")
                             .font(.system(size: 14, weight: .bold))
                             .foregroundStyle(.white)
                     )
+                    .shadow(color: PMColors.primary.opacity(0.3), radius: 6, y: 3)
                     .offset(x: 38, y: 38)
             }
 
             VStack(spacing: PMLayout.spacingXS) {
                 HStack(spacing: PMLayout.spacingSM) {
-                    Text("Harpreet, 25")
+                    Text("\(myProfile.name), \(myProfile.age)")
                         .font(PMFont.title2())
                         .foregroundStyle(PMColors.textPrimary)
 
@@ -105,14 +103,18 @@ struct ProfilePlaceholderView: View {
                         .font(.system(size: 18))
                 }
 
-                Text("Toronto, ON")
-                    .font(PMFont.subheadline())
-                    .foregroundStyle(PMColors.textSecondary)
+                HStack(spacing: 4) {
+                    Image(systemName: "location.fill")
+                        .font(.system(size: 11))
+                    Text(myProfile.city)
+                        .font(PMFont.subheadline())
+                }
+                .foregroundStyle(PMColors.textSecondary)
             }
 
             HStack(spacing: PMLayout.spacingSM) {
-                PMBadge(text: "Sikh", style: .religion)
-                PMBadge(text: "Diaspora Born", style: .region)
+                PMBadge(text: myProfile.religion, style: .religion)
+                PMBadge(text: myProfile.region, style: .region)
             }
         }
         .padding(.top, PMLayout.spacingMD)
@@ -122,29 +124,28 @@ struct ProfilePlaceholderView: View {
 
     private var completionCard: some View {
         HStack(spacing: PMLayout.spacingMD) {
-            // Progress ring
             ZStack {
                 Circle()
                     .stroke(PMColors.surface, lineWidth: 4)
-                    .frame(width: 50, height: 50)
+                    .frame(width: 52, height: 52)
 
                 Circle()
-                    .trim(from: 0, to: 0.75)
+                    .trim(from: 0, to: 0.8)
                     .stroke(PMColors.primaryGradient, style: StrokeStyle(lineWidth: 4, lineCap: .round))
-                    .frame(width: 50, height: 50)
+                    .frame(width: 52, height: 52)
                     .rotationEffect(.degrees(-90))
 
-                Text("75%")
-                    .font(PMFont.caption())
+                Text("80%")
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
                     .foregroundStyle(PMColors.primary)
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Complete your profile")
+                Text("Almost there!")
                     .font(PMFont.headline())
                     .foregroundStyle(PMColors.textPrimary)
 
-                Text("Add more photos to get 3x more matches")
+                Text("Complete your profile for 3x more matches")
                     .font(PMFont.caption())
                     .foregroundStyle(PMColors.textSecondary)
             }
@@ -155,12 +156,7 @@ struct ProfilePlaceholderView: View {
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(PMColors.textTertiary)
         }
-        .padding(PMLayout.cardPadding)
-        .background(
-            RoundedRectangle(cornerRadius: PMLayout.cornerRadius, style: .continuous)
-                .fill(PMColors.card)
-                .pmShadow(PMShadow.subtle)
-        )
+        .pmCard()
         .padding(.horizontal, PMLayout.screenPadding)
     }
 
@@ -168,10 +164,18 @@ struct ProfilePlaceholderView: View {
 
     private var photoGrid: some View {
         VStack(alignment: .leading, spacing: PMLayout.spacingSM) {
-            Text("Photos")
-                .font(PMFont.title3())
-                .foregroundStyle(PMColors.textPrimary)
-                .padding(.horizontal, PMLayout.screenPadding)
+            HStack {
+                Text("Photos")
+                    .font(PMFont.title3())
+                    .foregroundStyle(PMColors.textPrimary)
+
+                Spacer()
+
+                Text("3/6")
+                    .font(PMFont.caption())
+                    .foregroundStyle(PMColors.textTertiary)
+            }
+            .padding(.horizontal, PMLayout.screenPadding)
 
             LazyVGrid(columns: [
                 GridItem(.flexible(), spacing: PMLayout.spacingSM),
@@ -179,34 +183,52 @@ struct ProfilePlaceholderView: View {
                 GridItem(.flexible(), spacing: PMLayout.spacingSM)
             ], spacing: PMLayout.spacingSM) {
                 ForEach(0..<6, id: \.self) { index in
-                    photoSlot(index: index, hasPhoto: index < 3)
+                    photoSlot(index: index)
                 }
             }
             .padding(.horizontal, PMLayout.screenPadding)
         }
     }
 
-    private func photoSlot(index: Int, hasPhoto: Bool) -> some View {
-        RoundedRectangle(cornerRadius: PMLayout.cornerRadius, style: .continuous)
-            .fill(hasPhoto ?
-                LinearGradient(
-                    colors: [PMColors.surface, PMColors.surface.opacity(0.6)],
-                    startPoint: .top,
-                    endPoint: .bottom
-                ) :
-                LinearGradient(
-                    colors: [PMColors.surface.opacity(0.5), PMColors.surface.opacity(0.3)],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
+    private func photoSlot(index: Int) -> some View {
+        let hasPhoto = index < 3
+        let slotGradients: [[Color]] = [
+            myProfile.gradientColors,
+            [Color(hex: "a29bfe"), Color(hex: "6c5ce7")],
+            [Color(hex: "fd79a8"), Color(hex: "e84393")],
+        ]
+
+        return RoundedRectangle(cornerRadius: PMLayout.cornerRadius, style: .continuous)
+            .fill(
+                hasPhoto
+                    ? LinearGradient(
+                        colors: slotGradients[index],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                    : LinearGradient(
+                        colors: [PMColors.surface, PMColors.surface.opacity(0.6)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
             )
             .aspectRatio(3/4, contentMode: .fit)
             .overlay(
                 Group {
                     if hasPhoto {
-                        Image(systemName: "person.fill")
-                            .font(.system(size: 28))
-                            .foregroundStyle(PMColors.textTertiary.opacity(0.4))
+                        // Photo indicator
+                        VStack {
+                            Spacer()
+                            if index == 0 {
+                                Text("Main")
+                                    .font(.system(size: 10, weight: .bold, design: .rounded))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 3)
+                                    .background(Capsule().fill(.black.opacity(0.4)))
+                                    .padding(8)
+                            }
+                        }
                     } else {
                         VStack(spacing: 4) {
                             Image(systemName: "plus.circle.fill")
@@ -239,34 +261,25 @@ struct ProfilePlaceholderView: View {
                 .padding(.horizontal, PMLayout.screenPadding)
 
             VStack(spacing: PMLayout.spacingSM) {
-                promptCard(
-                    prompt: "My go-to order at a Punjabi restaurant is...",
-                    answer: "Butter chicken with extra naan, always."
-                )
-                promptCard(
-                    prompt: "A perfect Sunday looks like...",
-                    answer: "Gurdwara in the morning, brunch with friends, and an evening drive."
-                )
+                ForEach(Array(myProfile.prompts.enumerated()), id: \.offset) { _, prompt in
+                    VStack(alignment: .leading, spacing: PMLayout.spacingSM) {
+                        Text(prompt.question)
+                            .font(.system(size: 11, weight: .bold, design: .rounded))
+                            .foregroundStyle(PMColors.primary)
+                            .textCase(.uppercase)
+                            .tracking(0.5)
+
+                        Text(prompt.answer)
+                            .font(PMFont.body())
+                            .foregroundStyle(PMColors.textPrimary)
+                            .lineSpacing(4)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .pmCard()
+                }
             }
             .padding(.horizontal, PMLayout.screenPadding)
         }
-    }
-
-    private func promptCard(prompt: String, answer: String) -> some View {
-        VStack(alignment: .leading, spacing: PMLayout.spacingSM) {
-            Text(prompt)
-                .font(PMFont.caption())
-                .foregroundStyle(PMColors.primary)
-                .textCase(.uppercase)
-                .tracking(0.5)
-
-            Text(answer)
-                .font(PMFont.body())
-                .foregroundStyle(PMColors.textPrimary)
-                .lineSpacing(4)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .pmCard()
     }
 
     // MARK: - Settings
@@ -281,7 +294,7 @@ struct ProfilePlaceholderView: View {
             VStack(spacing: 0) {
                 settingsRow(icon: "bell.fill", title: "Notifications", color: PMColors.primary)
                 settingsRow(icon: "lock.fill", title: "Privacy", color: PMColors.accent)
-                settingsRow(icon: "crown.fill", title: "Premium", color: Color(hex: "FFD700"))
+                settingsRow(icon: "crown.fill", title: "PunjabiMil Premium", color: Color(hex: "FFD700"))
                 settingsRow(icon: "questionmark.circle.fill", title: "Help & Support", color: PMColors.textSecondary, showDivider: false)
             }
             .background(
@@ -299,7 +312,11 @@ struct ProfilePlaceholderView: View {
                 Image(systemName: icon)
                     .font(.system(size: 18))
                     .foregroundStyle(color)
-                    .frame(width: 32)
+                    .frame(width: 36, height: 36)
+                    .background(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(color.opacity(0.1))
+                    )
 
                 Text(title)
                     .font(PMFont.body())
@@ -312,19 +329,19 @@ struct ProfilePlaceholderView: View {
                     .foregroundStyle(PMColors.textTertiary)
             }
             .padding(.horizontal, PMLayout.cardPadding)
-            .padding(.vertical, 14)
+            .padding(.vertical, 12)
 
             if showDivider {
                 Rectangle()
                     .fill(PMColors.surface)
                     .frame(height: 1)
-                    .padding(.leading, 60)
+                    .padding(.leading, 64)
             }
         }
     }
 }
 
 #Preview {
-    ProfilePlaceholderView()
+    ProfileView()
         .environment(AppState())
 }

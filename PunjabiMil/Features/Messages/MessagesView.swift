@@ -1,12 +1,22 @@
 //
-//  MessagesPlaceholderView.swift
+//  MessagesView.swift
 //  PunjabiMil
 //
 
 import SwiftUI
 
-struct MessagesPlaceholderView: View {
+struct MessagesView: View {
     @State private var searchText = ""
+
+    // Mock conversations from matched profiles
+    private let newMatches = Array(MockProfiles.datingProfiles.prefix(5))
+    private let conversations: [(profile: UserProfile, lastMessage: String, time: String, unread: Int)] = [
+        (MockProfiles.datingProfiles[0], "Haha that's so true! We should hang out", "2m", 2),
+        (MockProfiles.datingProfiles[2], "See you at the gurdwara event this weekend!", "1h", 1),
+        (MockProfiles.datingProfiles[5], "That paratha spot was incredible", "3h", 0),
+        (MockProfiles.datingProfiles[3], "Let's plan something for next week", "1d", 0),
+        (MockProfiles.datingProfiles[7], "Thanks for the playlist recs!", "2d", 0),
+    ]
 
     var body: some View {
         NavigationStack {
@@ -15,13 +25,13 @@ struct MessagesPlaceholderView: View {
                     .ignoresSafeArea()
 
                 VStack(spacing: 0) {
-                    // Search Bar
+                    // Search
                     searchBar
                         .padding(.horizontal, PMLayout.screenPadding)
                         .padding(.vertical, PMLayout.spacingSM)
 
-                    // New Matches Carousel
-                    newMatchesCarousel
+                    // New Matches
+                    newMatchesSection
 
                     // Divider
                     Rectangle()
@@ -29,11 +39,16 @@ struct MessagesPlaceholderView: View {
                         .frame(height: 1)
                         .padding(.top, PMLayout.spacingMD)
 
-                    // Messages List
+                    // Conversations
                     ScrollView(showsIndicators: false) {
                         LazyVStack(spacing: 0) {
-                            ForEach(mockConversations, id: \.name) { convo in
-                                conversationRow(convo)
+                            ForEach(Array(conversations.enumerated()), id: \.element.profile.id) { _, convo in
+                                NavigationLink {
+                                    ChatView(profile: convo.profile)
+                                } label: {
+                                    conversationRow(convo)
+                                }
+                                .buttonStyle(.plain)
                             }
                         }
                     }
@@ -59,14 +74,14 @@ struct MessagesPlaceholderView: View {
         .padding(.horizontal, PMLayout.spacingMD)
         .frame(height: 44)
         .background(
-            RoundedRectangle(cornerRadius: PMLayout.cornerRadiusPill, style: .continuous)
+            Capsule()
                 .fill(PMColors.surface)
         )
     }
 
-    // MARK: - New Matches Carousel
+    // MARK: - New Matches
 
-    private var newMatchesCarousel: some View {
+    private var newMatchesSection: some View {
         VStack(alignment: .leading, spacing: PMLayout.spacingSM) {
             Text("New Matches")
                 .font(PMFont.headline())
@@ -75,8 +90,13 @@ struct MessagesPlaceholderView: View {
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: PMLayout.spacingSM) {
-                    ForEach(["Amanpreet", "Gurleen", "Jaskaran", "Harman"], id: \.self) { name in
-                        newMatchBubble(name: name)
+                    ForEach(newMatches) { profile in
+                        NavigationLink {
+                            ChatView(profile: profile)
+                        } label: {
+                            newMatchBubble(profile: profile)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
                 .padding(.horizontal, PMLayout.screenPadding)
@@ -84,7 +104,7 @@ struct MessagesPlaceholderView: View {
         }
     }
 
-    private func newMatchBubble(name: String) -> some View {
+    private func newMatchBubble(profile: UserProfile) -> some View {
         VStack(spacing: PMLayout.spacingXS) {
             ZStack {
                 Circle()
@@ -94,20 +114,28 @@ struct MessagesPlaceholderView: View {
                 Circle()
                     .fill(
                         LinearGradient(
-                            colors: [PMColors.surface, PMColors.surface.opacity(0.7)],
-                            startPoint: .top,
-                            endPoint: .bottom
+                            colors: profile.gradientColors,
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
                         )
                     )
                     .frame(width: 60, height: 60)
                     .overlay(
-                        Image(systemName: "person.fill")
-                            .font(.system(size: 24))
-                            .foregroundStyle(PMColors.textTertiary.opacity(0.5))
+                        Text(String(profile.name.prefix(1)))
+                            .font(.system(size: 24, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white.opacity(0.6))
                     )
+
+                if profile.isOnline {
+                    Circle()
+                        .fill(PMColors.online)
+                        .frame(width: 14, height: 14)
+                        .overlay(Circle().stroke(.white, lineWidth: 2.5))
+                        .offset(x: 22, y: 22)
+                }
             }
 
-            Text(name.prefix(8))
+            Text(profile.name)
                 .font(PMFont.caption())
                 .foregroundStyle(PMColors.textPrimary)
                 .lineLimit(1)
@@ -116,26 +144,26 @@ struct MessagesPlaceholderView: View {
 
     // MARK: - Conversation Row
 
-    private func conversationRow(_ convo: MockConversation) -> some View {
+    private func conversationRow(_ convo: (profile: UserProfile, lastMessage: String, time: String, unread: Int)) -> some View {
         HStack(spacing: PMLayout.spacingSM) {
             // Avatar
             ZStack(alignment: .bottomTrailing) {
                 Circle()
                     .fill(
                         LinearGradient(
-                            colors: [PMColors.surface, PMColors.surface.opacity(0.6)],
+                            colors: convo.profile.gradientColors,
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
                     )
                     .frame(width: PMLayout.avatarMedium, height: PMLayout.avatarMedium)
                     .overlay(
-                        Image(systemName: "person.fill")
-                            .font(.system(size: 22))
-                            .foregroundStyle(PMColors.textTertiary.opacity(0.5))
+                        Text(String(convo.profile.name.prefix(1)))
+                            .font(.system(size: 22, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white.opacity(0.6))
                     )
 
-                if convo.isOnline {
+                if convo.profile.isOnline {
                     Circle()
                         .fill(PMColors.online)
                         .frame(width: 14, height: 14)
@@ -146,15 +174,21 @@ struct MessagesPlaceholderView: View {
             // Content
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text(convo.name)
+                    Text(convo.profile.name)
                         .font(PMFont.headline())
                         .foregroundStyle(PMColors.textPrimary)
+
+                    if convo.profile.isVerified {
+                        Image(systemName: "checkmark.seal.fill")
+                            .font(.system(size: 12))
+                            .foregroundStyle(PMColors.primary)
+                    }
 
                     Spacer()
 
                     Text(convo.time)
                         .font(PMFont.caption())
-                        .foregroundStyle(convo.unreadCount > 0 ? PMColors.primary : PMColors.textTertiary)
+                        .foregroundStyle(convo.unread > 0 ? PMColors.primary : PMColors.textTertiary)
                 }
 
                 HStack {
@@ -165,12 +199,12 @@ struct MessagesPlaceholderView: View {
 
                     Spacer()
 
-                    if convo.unreadCount > 0 {
-                        Text("\(convo.unreadCount)")
-                            .font(PMFont.caption())
+                    if convo.unread > 0 {
+                        Text("\(convo.unread)")
+                            .font(.system(size: 12, weight: .bold, design: .rounded))
                             .foregroundStyle(.white)
                             .frame(width: 22, height: 22)
-                            .background(Circle().fill(PMColors.primary))
+                            .background(Circle().fill(PMColors.primaryGradient))
                     }
                 }
             }
@@ -178,27 +212,9 @@ struct MessagesPlaceholderView: View {
         .padding(.horizontal, PMLayout.screenPadding)
         .padding(.vertical, 14)
     }
-
-    // MARK: - Mock Data
-
-    private struct MockConversation {
-        let name: String
-        let lastMessage: String
-        let time: String
-        let unreadCount: Int
-        let isOnline: Bool
-    }
-
-    private let mockConversations: [MockConversation] = [
-        .init(name: "Simran K.", lastMessage: "Haha that's hilarious! We should...", time: "2m", unreadCount: 2, isOnline: true),
-        .init(name: "Jas M.", lastMessage: "See you at the gurdwara event!", time: "1h", unreadCount: 1, isOnline: true),
-        .init(name: "Preet S.", lastMessage: "That paratha spot was amazing", time: "3h", unreadCount: 0, isOnline: false),
-        .init(name: "Nav G.", lastMessage: "Let's plan something this weekend", time: "1d", unreadCount: 0, isOnline: false),
-        .init(name: "Harman B.", lastMessage: "Thanks for the playlist recs!", time: "2d", unreadCount: 0, isOnline: false),
-    ]
 }
 
 #Preview {
-    MessagesPlaceholderView()
+    MessagesView()
         .environment(AppState())
 }

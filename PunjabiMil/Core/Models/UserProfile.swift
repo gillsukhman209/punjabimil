@@ -3,20 +3,27 @@
 //  PunjabiMil
 //
 
-import Foundation
+import SwiftUI
 
-// TODO: Full model will be built in a later step
-struct UserProfile {
+struct UserProfile: Identifiable, Equatable {
     let id: String
     var name: String
-    var dateOfBirth: Date
+    var age: Int
     var gender: String
-    var interestedIn: String
     var religion: String
     var region: String
-    var photos: [String]
-    var prompts: [String: String]
+    var city: String
+    var bio: String
+    var prompts: [(question: String, answer: String)]
     var intent: UserIntent
+    var isVerified: Bool
+    var isOnline: Bool
+    var distance: Int // in km
+    var gradientColors: [Color] // for avatar placeholder
+
+    static func == (lhs: UserProfile, rhs: UserProfile) -> Bool {
+        lhs.id == rhs.id
+    }
 }
 
 enum UserIntent: String {
