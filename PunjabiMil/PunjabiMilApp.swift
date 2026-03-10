@@ -6,27 +6,29 @@
 //
 
 import SwiftUI
-import SwiftData
+
+// TODO: Configure Firebase when GoogleService-Info.plist is added
+// import FirebaseCore
 
 @main
 struct PunjabiMilApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    @State private var appState = AppState()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Group {
+                switch appState.authState {
+                case .unauthenticated:
+                    OnboardingPlaceholderView()
+                        .transition(.move(edge: .leading).combined(with: .opacity))
+
+                case .authenticated:
+                    MainTabView()
+                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                }
+            }
+            .environment(appState)
+            .animation(.spring(response: 0.5, dampingFraction: 0.8), value: appState.authState)
         }
-        .modelContainer(sharedModelContainer)
     }
 }
